@@ -1,0 +1,14 @@
+{
+  "id": "/al-gina-madrasah-portal/",
+  "name": "Daar-ul-Hikmah Madrasah Portal",
+  "short_name": "Daar-ul-Hikmah",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
