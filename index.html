@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Daar-ul-Hikmah Portal</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #installBar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0f766e;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      font-size: 14px;
+    }
+    #installBtn {
+      background: #ffffff;
+      color: #0f766e;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #dismissBtn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <iframe src="YOUR_MADRASAH_APPS_SCRIPT_EXEC_URL" allow="fullscreen"></iframe>
+
+  <div id="installBar">
+    <span>Install <b>Daar-ul-Hikmah</b> app</span>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button type="button" id="installBtn">Install</button>
+      <button type="button" id="dismissBtn" aria-label="Dismiss">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBar = document.getElementById('installBar');
+    const installBtn = document.getElementById('installBtn');
+    const dismissBtn = document.getElementById('dismissBtn');
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBar.style.display = 'none';
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      installBar.style.display = 'none';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBar.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
